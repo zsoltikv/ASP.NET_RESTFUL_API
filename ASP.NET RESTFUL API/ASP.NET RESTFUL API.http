@@ -1,0 +1,11 @@
+@ASP.NET_RESTFUL_API_HostAddress = http://localhost:5014
+
+POST {{ASP.NET RESTFUL API_HostAddress}}/api/todoitems
+Content-Type: application/json
+
+{
+  "name": "do homework",
+  "isComplete": false,
+}
+
+###
