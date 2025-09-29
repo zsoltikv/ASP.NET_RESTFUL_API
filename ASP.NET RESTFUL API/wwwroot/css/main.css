@@ -1,23 +1,137 @@
-﻿input[type='submit'], button, [aria-label] {
-    cursor: pointer;
+﻿body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+    color: #333;
 }
+
+h1, h3 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+h3 {
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 250px;
+    transition: border-color 0.3s;
+}
+
+    input[type="text"]:focus {
+        outline: none;
+        border-color: #3498db;
+    }
+
+input[type="submit"] {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #3498db;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+    input[type="submit"]:hover {
+        background-color: #2980b9;
+    }
 
 #editForm {
     display: none;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    gap: 10px;
 }
 
+    #editForm input[type="text"] {
+        width: calc(100% - 40px);
+    }
+
+    #editForm a {
+        color: #e74c3c;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 20px;
+        cursor: pointer;
+        margin-left: 10px;
+    }
+
 table {
-    font-family: monospace;
-    border: 1px solid black;
+    width: 80%;
+    margin: 0 auto 40px auto;
     border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
 }
 
 th {
-    background-color: #f8f8f8;
-    padding: 5px;
+    background-color: #3498db;
+    color: #fff;
+    font-weight: 600;
 }
 
-td {
-    border: 1px solid black;
-    padding: 5px;
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    transition: 0.3s;
+}
+
+    button:focus {
+        outline: none;
+    }
+
+    button:nth-child(1) { 
+        background-color: #f39c12;
+    }
+
+        button:nth-child(1):hover {
+            background-color: #d68910;
+        }
+
+    button:nth-child(2) { 
+        background-color: #e74c3c;
+    }
+
+        button:nth-child(2):hover {
+            background-color: #c0392b;
+        }
+
+#counter {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #2c3e50;
 }

@@ -2,7 +2,7 @@
 
 let todos = [];
 
-function getItem()
+function getItems()
 {
 
     fetch(uri)
@@ -16,29 +16,29 @@ function getItem()
 function addItem()
 {
 
-    const addNameTextBox = document.getElementById('add-name');
+    const addNameTextBox = document.getElementById('addName');
+
+    const item = {
+        isComplete: false,
+        name: addNameTextBox.value.trim()
+    };
+
+    fetch(uri, {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(item)
+    })
+        .then(response => response.json())
+        .then(() => {
+            getItems();
+            addNameTextBox.value = '';
+        })
+        .catch(error => console.error('Unable to add item.', error));
 
 }
-
-const item {
-    isComplete: false,
-    name: addNameTextBox.value.trim()
-};
-
-fetch(uri, {
-    method: 'POST',
-    headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(item)
-})
-    .then(response => response.json())
-    .then(() => {
-        getItem();
-        addNameTextBox.value = '';
-    })
-    .catch(error => console.error('Unable to add item.', error));
 
 function deleteItem(id)
 {
@@ -46,7 +46,7 @@ function deleteItem(id)
     fetch(`${uri}/${id}`, {
         method: 'DELETE'
     })
-        .then(() => getItem())
+        .then(() => getItems())
         .catch(error => console.error('Unable to delete item.', error));
 
 }
@@ -58,8 +58,8 @@ function displayEditForm(id)
 
     document.getElementById("editName").value = item.name;
     document.getElementById("editId").value = item.id;
-    document.getElementById("edit-isComplete").value = item.isComplete;
-    document.getElementById("editForm").style.display = 'block',
+    document.getElementById("editIsComplete").checked = item.isComplete;
+    document.getElementById("editForm").style.display = 'block';
 
 }
 
@@ -69,7 +69,7 @@ function updateItem() {
 
     const item = {
         id: parseInt(itemId, 10),
-        isComplete: document.getElementById('editisComplete').checked,
+        isComplete: document.getElementById('editIsComplete').checked,
         name: document.getElementById('editName').value.trim()
     };
 
@@ -82,7 +82,7 @@ function updateItem() {
         body: JSON.stringify(item)
     })
         .then(() => {
-            getItem();
+            getItems();
         })
         .catch(error => console.error('Unable to update item.', error));
 
@@ -100,13 +100,13 @@ function closeInput()
 }
 function _displayCount(itemCount) {
     
-    const name = (itemCount === 1) ? 'to-do' : 'to_dos';
+    const name = (itemCount === 1) ? 'to-do' : 'to-dos';
     document.getElementById('counter').innerText = `${itemCount} ${name}`;
 }
 function _displayItems(data)
 {
 
-    const tBody = document.getElementById('todos');
+    const tBody = document.getElementById('toDoList');
 
     tBody.innerHTML = '';
 
@@ -118,7 +118,7 @@ function _displayItems(data)
 
         let isCompleteCheckbox = document.createElement('input');
         isCompleteCheckbox.type = 'checkbox';
-        isCompleteCheckbox.disabled = true.
+        isCompleteCheckbox.disabled = true;
         isCompleteCheckbox.checked = item.isComplete;
 
         let editButton = button.cloneNode(false);
